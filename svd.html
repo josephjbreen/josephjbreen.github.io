@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVD Image Compression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Compressing an image with the SVD</h1>
+  <p class="lede">Every image A is a sum of rank-one layers σ<sub>k</sub>u<sub>k</sub>v<sub>k</sub><sup>T</sup>: a column profile u<sub>k</sub> times a row profile v<sub>k</sub>. Keep the first k layers and drop the rest.</p>
+
+  <div class="stage">
+    <figure>
+      <figcaption><b>Original A</b><span id="capA">&nbsp;</span></figcaption>
+      <div class="pic"><canvas id="cA" width="256" height="192"></canvas></div>
+    </figure>
+    <figure>
+      <figcaption><b id="t2">Rank-k approximation</b><span id="s2">&nbsp;</span></figcaption>
+      <div class="pic"><canvas id="cK" width="256" height="192"></canvas></div>
+    </figure>
+    <figure>
+      <figcaption><b id="t3">Layer k alone</b><span id="s3">&nbsp;</span></figcaption>
+      <div class="pic"><canvas class="vs" id="cv" width="256" height="1"></canvas><canvas class="us" id="cu" width="1" height="192"></canvas><canvas id="cL" width="256" height="192"></canvas></div>
+    </figure>
+  </div>
+
+  <div class="ctl">
+    <div class="kread"><span>Layers kept</span><output id="kout" for="k">k = 10</output></div>
+    <button class="round" id="minus" aria-label="Keep one fewer layer">−</button>
+    <input type="range" id="k" min="1" max="192" value="10" aria-label="Number of layers kept, k">
+    <button class="round" id="plus" aria-label="Keep one more layer">+</button>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
